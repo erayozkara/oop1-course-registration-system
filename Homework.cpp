@@ -27,18 +27,10 @@ double Homework::getMaxScore() const {
 
 double Homework::contribution(double score) const {
     validateScore(score);
-
-    double finalScore = score + bonusLimit;
-
-    if (finalScore > 100) {
-        finalScore = 100;
-    }
-
-    return (finalScore / getMaxScore()) * getWeight();
+    return (score / getMaxScore()) * getWeight();
 }
 
 bool Homework::isPassing(double score) const {
     validateScore(score);
-
     return score >= minScore;
 }
