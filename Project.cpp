@@ -1,3 +1,4 @@
+
 /**
  * File: Project.cpp
  * Author: Muntasir Adam Mohamed Adam (152120221034)
@@ -6,11 +7,12 @@
  */
 
 #include "Project.h"
+#include <cmath>
 
 Project::Project(const std::string& name, double weight, double bonusLimit)
     : Assessment(name, weight) {
 
-    if (bonusLimit < 0) {
+    if (!std::isfinite(bonusLimit) || bonusLimit < 0) {
         throw SystemException(ErrorType::INVALID_SCORE,
                               "Bonus limit cannot be negative.");
     }

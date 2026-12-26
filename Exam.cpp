@@ -1,16 +1,18 @@
+
 /**
  * File: Exam.cpp
  * Author: Muntasir Adam Mohamed Adam (152120221034)
- * Date: 25.12.2026
+ * Date: 26.12.2026
  * Description: Implements the Exam class.
  */
 
 #include "Exam.h"
+#include <cmath>
 
 Exam::Exam(const std::string& name, double weight, double minScore)
     : Assessment(name, weight) {
 
-    if (minScore < 0 || minScore > 100) {
+    if (!std::isfinite(minScore) || minScore < 0 || minScore > 100) {
         throw SystemException(ErrorType::INVALID_SCORE,
                               "Invalid minimum passing score.");
     }

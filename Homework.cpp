@@ -7,12 +7,13 @@
  */
 
 #include "Homework.h"
+#include <cmath>
 
 Homework::Homework(const std::string& name, double weight,
                    double maxScore)
     : Assessment(name, weight) {
 
-    if (maxScore <= 0) {
+    if (!std::isfinite(maxScore) || maxScore <= 0) {
         throw SystemException(ErrorType::INVALID_SCORE,
                               "Maximum score must be greater than zero.");
     }
