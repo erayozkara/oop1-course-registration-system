@@ -12,18 +12,14 @@
 
 class Homework : public Assessment {
 private:
-    double minScore;
-    double bonusLimit;
+    double maxScore;
 
 public:
-    Homework(const std::string& name, double weight,
-             double minScore, double bonusLimit);
+    Homework(const std::string& name, double weight, double maxScore);
 
     double getMaxScore() const override;
 
     double contribution(double score) const override;
-
-    bool isPassing(double score) const override;
 };
 
 #endif

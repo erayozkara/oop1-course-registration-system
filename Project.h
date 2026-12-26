@@ -1,7 +1,7 @@
 /**
  * File: Project.h
  * Author: Muntasir Adam Mohamed Adam (152120221034)
- * Date: 25.12.2026
+ * Date: 26.12.2026
  * Description: Represents a project assessment.
  */
 
@@ -12,16 +12,14 @@
 
 class Project : public Assessment {
 private:
-    double minScore;
+    double bonusLimit;
 
 public:
-    Project(const std::string& name, double weight, double minScore);
+    Project(const std::string& name, double weight, double bonusLimit);
 
     double getMaxScore() const override;
 
     double contribution(double score) const override;
-
-    bool isPassing(double score) const override;
 };
 
 #endif

@@ -1,36 +1,30 @@
+
 /**
  * File: Homework.cpp
  * Author: Muntasir Adam Mohamed Adam (152120221034)
- * Date: 25.12.2026
+ * Date: 26.12.2026
  * Description: Implements the Homework class.
  */
 
 #include "Homework.h"
 
 Homework::Homework(const std::string& name, double weight,
-                   double minScore, double bonusLimit)
+                   double maxScore)
     : Assessment(name, weight) {
 
-    if (minScore < 0 || minScore > 100 ||
-        bonusLimit < 0 || bonusLimit > 100) {
+    if (maxScore <= 0) {
         throw SystemException(ErrorType::INVALID_SCORE,
-                              "Invalid homework settings.");
+                              "Maximum score must be greater than zero.");
     }
 
-    this->minScore = minScore;
-    this->bonusLimit = bonusLimit;
+    this->maxScore = maxScore;
 }
 
 double Homework::getMaxScore() const {
-    return 100;
+    return maxScore;
 }
 
 double Homework::contribution(double score) const {
     validateScore(score);
-    return (score / getMaxScore()) * getWeight();
-}
-
-bool Homework::isPassing(double score) const {
-    validateScore(score);
-    return score >= minScore;
+    return getWeight() * score / maxScore;
 }

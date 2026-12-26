@@ -1,33 +1,28 @@
 /**
  * File: Project.cpp
  * Author: Muntasir Adam Mohamed Adam (152120221034)
- * Date: 25.12.2026
+ * Date: 26.12.2026
  * Description: Implements the Project class.
  */
 
 #include "Project.h"
 
-Project::Project(const std::string& name, double weight, double minScore)
+Project::Project(const std::string& name, double weight, double bonusLimit)
     : Assessment(name, weight) {
 
-    if (minScore < 0 || minScore > 100) {
+    if (bonusLimit < 0) {
         throw SystemException(ErrorType::INVALID_SCORE,
-                              "Invalid minimum passing score.");
+                              "Bonus limit cannot be negative.");
     }
 
-    this->minScore = minScore;
+    this->bonusLimit = bonusLimit;
 }
 
 double Project::getMaxScore() const {
-    return 100;
+    return 100.0 + bonusLimit;
 }
 
 double Project::contribution(double score) const {
     validateScore(score);
-    return (score / getMaxScore()) * getWeight();
-}
-
-bool Project::isPassing(double score) const {
-    validateScore(score);
-    return score >= minScore;
+    return getWeight() * score / 100.0;
 }
